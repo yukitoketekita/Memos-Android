@@ -49,3 +49,9 @@ bash build.sh
 ## 许可证
 
 [MIT](LICENSE) © 2026 yukitoketekita。上游标志沿用 [Memos 的 MIT 许可证](branding/Memos-LICENSE.txt)。
+
+---
+
+<p align="center">
+  <sub>Built with GPT-6.3 Astra</sub>
+</p>

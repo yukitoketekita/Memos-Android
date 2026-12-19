@@ -49,3 +49,9 @@ Open an [issue](../../issues) with your Android and Memos versions, reproduction
 ## License
 
 [MIT](LICENSE) © 2026 yukitoketekita. The upstream logo is covered by the [Memos MIT license](branding/Memos-LICENSE.txt).
+
+---
+
+<p align="center">
+  <sub>Built with GPT-6.3 Astra</sub>
+</p>

@@ -49,3 +49,9 @@ bash build.sh
 ## ライセンス
 
 [MIT](LICENSE) © 2026 yukitoketekita。ロゴには [Memos の MIT ライセンス](branding/Memos-LICENSE.txt) が適用されます。
+
+---
+
+<p align="center">
+  <sub>Built with GPT-6.3 Astra</sub>
+</p>
