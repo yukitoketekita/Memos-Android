@@ -1,0 +1,16 @@
+.signing/
+build/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.pfx
+*signing-backup*
+*password*
+.env*
+local.properties
+.idea/
+.DS_Store

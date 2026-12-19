@@ -1,0 +1,13 @@
+<resources>
+    <color name="surface">#181D19</color>
+    <color name="ink">#EAF1E9</color>
+    <color name="muted">#B4C0B5</color>
+    <color name="accent">#A9D4B5</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

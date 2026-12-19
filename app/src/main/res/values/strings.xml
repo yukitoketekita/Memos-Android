@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Memos</string>
+    <string name="clip_to_memos">记到 Memos</string>
+</resources>
