@@ -15,6 +15,10 @@ This project uses WebView to wrap your self-hosted [Memos](https://github.com/us
 
 ## Install
 
+Download the signed APK from [Releases](https://github.com/yukitoketekita/Memos-Android/releases/latest) and open it on Android 8.0 or later. Use the release APK for updates. Actions previews use temporary keys and cannot update a release installation.
+
+### Build from source
+
 Build from source on Linux or macOS with Bash 4.4+, a JDK, Python 3, `zip`, Android SDK Platform 35 and Build-Tools 35.0.0. From the repository root, replace the SDK path below with yours.
 
 ```bash
@@ -22,7 +26,7 @@ export ANDROID_SDK_ROOT="/path/to/android-sdk"
 bash build.sh
 ```
 
-Copy `build/Memos-Android-v1.3.1.apk` to a device running Android 8.0 or later and open it to install.
+Copy `build/Memos-Android-v1.3.2.apk` to a device running Android 8.0 or later and open it to install.
 
 The first build creates a key and password in `.signing/`. Back them up privately. Updates require the same signing key. To use an existing key, set `MEMOS_KEYSTORE`, `MEMOS_KEY_ALIAS` and `MEMOS_SIGNING_PASSWORD` before building.
 
@@ -49,9 +53,3 @@ Open an [issue](../../issues) with your Android and Memos versions, reproduction
 ## License
 
 [MIT](LICENSE) © 2026 yukitoketekita. The upstream logo is covered by the [Memos MIT license](branding/Memos-LICENSE.txt).
-
----
-
-<p align="center">
-  <sub>Built with GPT-6.3 Astra</sub>
-</p>

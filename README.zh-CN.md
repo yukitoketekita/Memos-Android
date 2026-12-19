@@ -15,6 +15,10 @@
 
 ## 安装
 
+从 [Releases](https://github.com/yukitoketekita/Memos-Android/releases/latest) 下载正式签名的 APK，在 Android 8.0 或更高版本上打开安装。更新时也请使用正式版。Actions 生成的预览包使用临时签名，无法覆盖安装正式版。
+
+### 从源码构建
+
 在 Linux 或 macOS 上准备 Bash 4.4+、JDK、Python 3、`zip`、Android SDK Platform 35 和 Build-Tools 35.0.0。在仓库根目录执行以下命令，请将 SDK 路径换成本机实际路径。
 
 ```bash
@@ -22,7 +26,7 @@ export ANDROID_SDK_ROOT="/path/to/android-sdk"
 bash build.sh
 ```
 
-把 `build/Memos-Android-v1.3.1.apk` 传到 Android 8.0 或更高版本的设备上，打开文件即可安装。
+把 `build/Memos-Android-v1.3.2.apk` 传到 Android 8.0 或更高版本的设备上，打开文件即可安装。
 
 首次构建会在 `.signing/` 中生成密钥和密码。请私下备份，后续覆盖安装需要同一把签名密钥。若已有密钥，请在构建前设置 `MEMOS_KEYSTORE`、`MEMOS_KEY_ALIAS` 和 `MEMOS_SIGNING_PASSWORD`。
 
@@ -49,9 +53,3 @@ bash build.sh
 ## 许可证
 
 [MIT](LICENSE) © 2026 yukitoketekita。上游标志沿用 [Memos 的 MIT 许可证](branding/Memos-LICENSE.txt)。
-
----
-
-<p align="center">
-  <sub>Built with GPT-6.3 Astra</sub>
-</p>
