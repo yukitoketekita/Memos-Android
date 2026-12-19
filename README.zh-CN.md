@@ -1,10 +1,8 @@
 # Memos-Android
 
-一款适用于自托管 Memos 的非官方安卓客户端，支持平板小窗和跨应用分享。
+本项目使用 WebView 将自托管的 [Memos](https://github.com/usememos/memos) 网页封装成安卓应用。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
-
-客户端通过 Android WebView 打开你部署的 [Memos](https://github.com/usememos/memos) 网站。登录、时间线、编辑器和主题均由服务端网页提供。v1.3.1 会隐藏当前站点笔记时间旁的新增标记。
 
 ## 目录
 

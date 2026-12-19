@@ -1,10 +1,8 @@
 # Memos-Android
 
-セルフホスト版 Memos 用の非公式 Android クライアントです。タブレットの小窓表示と他のアプリからの共有に対応しています。
+セルフホストした [Memos](https://github.com/usememos/memos) のウェブ画面を WebView でラップした Android アプリです。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
-
-Android WebView で自分の [Memos](https://github.com/usememos/memos) サイトを開きます。ログイン、タイムライン、エディター、テーマにはサーバー側のウェブ画面を使います。v1.3.1 では、設定したサイトで日時の横に表示される新着ラベルを非表示にします。
 
 ## 目次
 

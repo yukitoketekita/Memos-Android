@@ -1,10 +1,8 @@
 # Memos-Android
 
-An unofficial Android client for self-hosted Memos with tablet window support and sharing from other apps.
+This project uses WebView to wrap your self-hosted [Memos](https://github.com/usememos/memos) site in an Android app.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
-
-Open your own [Memos](https://github.com/usememos/memos) site in Android WebView. Your server provides sign-in, the timeline, the editor and themes. Version 1.3.1 hides the **New** label beside timestamps on the configured site.
 
 ## Table of Contents
 
