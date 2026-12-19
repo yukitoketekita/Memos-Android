@@ -80,11 +80,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         settings = getSharedPreferences("memos_settings", MODE_PRIVATE);
-        draft = new SharedDraft(this);
         server = ServerAddress.parse(settings.getString(SERVER, ""));
-        hideNewScript = readScript("hide-new.js");
-        insertScript = readScript("insert-shared-text.js");
-        composeScript = readScript("compose-shared-draft.js");
         createLayout();
 
         if (server == null || state != null && state.getBoolean("configuring")) {
@@ -96,6 +92,7 @@ public final class MainActivity extends Activity {
             String savedPage = state == null ? null : state.getString("page");
             loadPage(server.contains(savedPage) ? savedPage : server.url);
         }
+        draft = new SharedDraft(this);
         if (state == null) receiveShare(getIntent());
         setIntent(new Intent(this, MainActivity.class));
     }
@@ -139,11 +136,17 @@ public final class MainActivity extends Activity {
             if (server.contains(history.getItemAtIndex(history.getCurrentIndex() - 1).getUrl())) {
                 web.goBack();
             } else {
-                super.onBackPressed();
+                leavePage();
             }
         } else {
-            super.onBackPressed();
+            leavePage();
         }
+    }
+
+    private void leavePage() {
+        // Keep the live WebView on root Back, including on Android 8–11.
+        if (isTaskRoot() && !configuring && !failed && web != null && moveTaskToBack(false)) return;
+        super.onBackPressed();
     }
 
     @Override protected void onDestroy() {
@@ -329,6 +332,7 @@ public final class MainActivity extends Activity {
 
             @Override public void onPageFinished(WebView view, String url) {
                 if (server.contains(url) && server.contains(view.getUrl())) {
+                    if (hideNewScript == null) hideNewScript = readScript("hide-new.js");
                     if (!hideNewScript.isEmpty()) {
                         view.evaluateJavascript(hideNewScript + "(" + JSONObject.quote(server.origin) + ")", null);
                     }
@@ -440,6 +444,8 @@ public final class MainActivity extends Activity {
             String text = draft.text();
             List<Uri> photos = draft.images();
             if (text.isEmpty() && photos.isEmpty()) return;
+            if (composeScript == null) composeScript = readScript("compose-shared-draft.js");
+            if (insertScript == null) insertScript = readScript("insert-shared-text.js");
             if (composeScript.isEmpty() || insertScript.isEmpty()) {
                 pauseAutomaticDraft("分享内容已暂存，下次打开 App 时重试。");
                 return;

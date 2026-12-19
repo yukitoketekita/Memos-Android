@@ -1,0 +1,98 @@
+name: Android APK
+on:
+  push:
+    branches: [main, signed-apks]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.apk.outputs.version }}
+      target: ${{ steps.apk.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build and verify APK
+        id: apk
+        env:
+          KEY_B64: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MEMOS_KEYSTORE_BASE64 || '' }}
+          MEMOS_SIGNING_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MEMOS_SIGNING_PASSWORD || '' }}
+        run: |
+          set -euo pipefail
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' app/src/main/AndroidManifest.xml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          name="Memos-Android-v$version.apk"
+          mkdir -p dist
+          target="$GITHUB_SHA"
+          case "$GITHUB_REF" in
+            refs/heads/signed-apks)
+              target=$(git rev-parse HEAD^)
+              [[ "$(git diff --name-only HEAD^ HEAD)" == "$name" ]]
+              cp "$name" "dist/$name"
+              ;;
+            refs/tags/*)
+              [[ "$GITHUB_REF_NAME" == "v$version" ]]
+              : "${KEY_B64:?Missing MEMOS_KEYSTORE_BASE64}" "${MEMOS_SIGNING_PASSWORD:?Missing signing password}"
+              export MEMOS_KEYSTORE="$RUNNER_TEMP/release.p12"
+              trap 'rm -f "$MEMOS_KEYSTORE"' EXIT
+              umask 077
+              printf %s "$KEY_B64" | base64 --decode > "$MEMOS_KEYSTORE"
+              unset KEY_B64
+              bash build.sh "dist/$name"
+              ;;
+            *)
+              name="preview-$name"
+              bash build.sh "dist/$name"
+              ;;
+          esac
+          "$tools/apksigner" verify --print-certs "dist/$name" > "$RUNNER_TEMP/cert.txt"
+          "$tools/aapt2" dump badging "dist/$name" > "$RUNNER_TEMP/package.txt"
+          grep -F "package: name='app.vista.memos'" "$RUNNER_TEMP/package.txt"
+          grep -F "versionName='$version'" "$RUNNER_TEMP/package.txt"
+          if [[ "$name" != preview-* ]]; then
+            grep -Fx 'Signer #1 certificate SHA-256 digest: b577eda80973347784c5fbc42cbe83de2bf270965e7229c3876cf15e78c0ca12' "$RUNNER_TEMP/cert.txt"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          cd dist
+          sha256sum "$name" > "$name.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-APK
+          path: dist/
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/signed-apks' || startsWith(github.ref, 'refs/tags/v'))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Android-APK
+      - name: Publish signed build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          TARGET: ${{ needs.build.outputs.target }}
+        run: |
+          sha256sum -c *.sha256
+          gh release create "v$VERSION" *.apk *.sha256 --repo "$GITHUB_REPOSITORY" \
+            --target "$TARGET" --title "Memos Android v$VERSION" --generate-notes

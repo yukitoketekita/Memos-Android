@@ -12,7 +12,11 @@ android_jar="$sdk_dir/platforms/android-35/android.jar"
 boot_classpath="$android_jar:$tools_dir/core-lambda-stubs.jar"
 work_dir="$project_dir/build"
 app_dir="$project_dir/app/src/main"
-apk_path="${1:-$work_dir/Memos-Android-v1.3.1.apk}"
+version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' "$app_dir/AndroidManifest.xml")
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+apk_path="${1:-$work_dir/Memos-Android-v$version.apk}"
+rm -rf -- "$work_dir/generated" "$work_dir/classes" "$work_dir/dex"
+rm -f -- "$work_dir/resources.zip" "$work_dir/unsigned.apk" "$work_dir/aligned.apk"
 
 if [[ ! -x "$tools_dir/aapt2" || ! -f "$android_jar" ]]; then
     echo "Install Android SDK Platform 35 and Build-Tools 35.0.0." >&2
