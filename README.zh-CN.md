@@ -1,8 +1,21 @@
-# Memos-Android
+<p align="center">
+  <img src="branding/Memos-Android.svg" width="112" height="112" alt="Memos-Android">
+</p>
 
-本项目使用 WebView 将自托管的 [Memos](https://github.com/usememos/memos) 网页封装成安卓应用。
+<h1 align="center">Memos-Android</h1>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+<p align="center">本项目使用 WebView 将自托管的 <a href="https://github.com/usememos/memos">Memos</a> 网页封装成安卓应用。</p>
+
+<p align="center">
+  <a href="https://github.com/yukitoketekita/Memos-Android/releases/latest"><img src="https://img.shields.io/github/v/release/yukitoketekita/Memos-Android?color=34594F" alt="Latest release"></a>
+  <a href="https://github.com/yukitoketekita/Memos-Android/actions/workflows/android.yml"><img src="https://github.com/yukitoketekita/Memos-Android/actions/workflows/android.yml/badge.svg?branch=main" alt="Android build"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/Android-8.0%2B-42765B" alt="Android 8.0+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52665A" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yukitoketekita/Memos-Android/releases/latest"><strong>下载 APK</strong></a> · <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.ja.md">日本語</a>
+</p>
 
 ## 目录
 

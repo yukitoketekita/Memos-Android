@@ -1,8 +1,21 @@
-# Memos-Android
+<p align="center">
+  <img src="branding/Memos-Android.svg" width="112" height="112" alt="Memos-Android">
+</p>
 
-This project uses WebView to wrap your self-hosted [Memos](https://github.com/usememos/memos) site in an Android app.
+<h1 align="center">Memos-Android</h1>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+<p align="center">This project uses WebView to wrap your self-hosted <a href="https://github.com/usememos/memos">Memos</a> site in an Android app.</p>
+
+<p align="center">
+  <a href="https://github.com/yukitoketekita/Memos-Android/releases/latest"><img src="https://img.shields.io/github/v/release/yukitoketekita/Memos-Android?color=34594F" alt="Latest release"></a>
+  <a href="https://github.com/yukitoketekita/Memos-Android/actions/workflows/android.yml"><img src="https://github.com/yukitoketekita/Memos-Android/actions/workflows/android.yml/badge.svg?branch=main" alt="Android build"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Android-8.0%2B-42765B" alt="Android 8.0+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52665A" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/yukitoketekita/Memos-Android/releases/latest"><strong>Download APK</strong></a> · <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
+</p>
 
 ## Table of Contents
 
